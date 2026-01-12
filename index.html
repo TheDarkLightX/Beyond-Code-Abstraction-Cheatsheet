@@ -1,0 +1,1628 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="Interactive visualization of software abstraction concepts - Lambda Calculus, Turing Machines, Type Systems, and more.">
+  <title>Software Abstraction Cheat Sheet</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="css/design-system.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+
+  <!-- Prism.js for syntax highlighting -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+</head>
+
+<body>
+  <div class="app">
+    <!-- Progress Bar -->
+    <div class="progress-bar">
+      <div class="progress-bar__fill"></div>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+      <div class="header__logo">
+        <div class="header__logo-icon">λ</div>
+        <span>Abstraction Cheat Sheet</span>
+      </div>
+      <div class="header__actions">
+        <button class="theme-toggle" aria-label="Toggle theme">
+          <svg class="theme-toggle__icon theme-toggle__icon--moon" width="20" height="20" viewBox="0 0 24 24"
+            fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <svg class="theme-toggle__icon theme-toggle__icon--sun" width="20" height="20" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+        </button>
+        <button class="header__menu-toggle" aria-label="Toggle menu" aria-expanded="false">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Mobile Overlay -->
+    <div class="sidebar-overlay"></div>
+
+    <!-- Sidebar Navigation -->
+    <nav class="sidebar" aria-label="Main navigation">
+      <div class="sidebar__search">
+        <svg class="sidebar__search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          stroke-width="2">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input type="text" class="sidebar__search-input" placeholder="Search topics..." aria-label="Search topics">
+        <span class="sidebar__search-shortcut">/</span>
+      </div>
+
+      <ul class="nav-tree">
+        <!-- Part I -->
+        <li class="nav-part" data-part="part-1">
+          <div class="nav-part__header">
+            <svg class="nav-part__icon" viewBox="0 0 16 16">
+              <path d="M6 12l4-4-4-4" stroke="currentColor" stroke-width="2" fill="none" />
+            </svg>
+            <span>Part I: Foundational Models</span>
+          </div>
+          <ul class="nav-part__items">
+            <li class="nav-item"><a href="#lambda-calculus" class="nav-item__link">1. Lambda Calculus</a></li>
+            <li class="nav-item"><a href="#turing-machines" class="nav-item__link">2. Turing Machines</a></li>
+            <li class="nav-item"><a href="#fsm" class="nav-item__link">3. Finite State Machines</a></li>
+            <li class="nav-item"><a href="#regex-cfg" class="nav-item__link">3.5 Regex & CFG</a></li>
+            <li class="nav-item"><a href="#primitive-recursion" class="nav-item__link">4. Recursive Functions</a></li>
+          </ul>
+        </li>
+
+        <!-- Part II -->
+        <li class="nav-part" data-part="part-2">
+          <div class="nav-part__header">
+            <svg class="nav-part__icon" viewBox="0 0 16 16">
+              <path d="M6 12l4-4-4-4" stroke="currentColor" stroke-width="2" fill="none" />
+            </svg>
+            <span>Part II: Semantic Frameworks</span>
+          </div>
+          <ul class="nav-part__items">
+            <li class="nav-item"><a href="#denotational" class="nav-item__link">5. Denotational Semantics</a></li>
+            <li class="nav-item"><a href="#operational" class="nav-item__link">6. Operational Semantics</a></li>
+            <li class="nav-item"><a href="#hoare-logic" class="nav-item__link">7. Hoare Logic</a></li>
+            <li class="nav-item"><a href="#separation-logic" class="nav-item__link">8. Separation Logic</a></li>
+          </ul>
+        </li>
+
+        <!-- Part III -->
+        <li class="nav-part" data-part="part-3">
+          <div class="nav-part__header">
+            <svg class="nav-part__icon" viewBox="0 0 16 16">
+              <path d="M6 12l4-4-4-4" stroke="currentColor" stroke-width="2" fill="none" />
+            </svg>
+            <span>Part III: Type Theory & Logic</span>
+          </div>
+          <ul class="nav-part__items">
+            <li class="nav-item"><a href="#type-systems" class="nav-item__link">9. Type Systems</a></li>
+            <li class="nav-item"><a href="#refinement-types" class="nav-item__link">9.5 Refinement Types</a></li>
+            <li class="nav-item"><a href="#curry-howard" class="nav-item__link">10. Curry-Howard</a></li>
+            <li class="nav-item"><a href="#category-theory" class="nav-item__link">11. Category Theory</a></li>
+          </ul>
+        </li>
+
+        <!-- Part IV -->
+        <li class="nav-part" data-part="part-4">
+          <div class="nav-part__header">
+            <svg class="nav-part__icon" viewBox="0 0 16 16">
+              <path d="M6 12l4-4-4-4" stroke="currentColor" stroke-width="2" fill="none" />
+            </svg>
+            <span>Part IV: Concurrency</span>
+          </div>
+          <ul class="nav-part__items">
+            <li class="nav-item"><a href="#process-algebra" class="nav-item__link">12. Process Algebra</a></li>
+            <li class="nav-item"><a href="#behavioral-equiv" class="nav-item__link">12.5 Behavioral Equivalence</a></li>
+            <li class="nav-item"><a href="#petri-nets" class="nav-item__link">13. Petri Nets</a></li>
+            <li class="nav-item"><a href="#temporal-logic" class="nav-item__link">14. Temporal Logic</a></li>
+          </ul>
+        </li>
+
+        <!-- Part V -->
+        <li class="nav-part" data-part="part-5">
+          <div class="nav-part__header">
+            <svg class="nav-part__icon" viewBox="0 0 16 16">
+              <path d="M6 12l4-4-4-4" stroke="currentColor" stroke-width="2" fill="none" />
+            </svg>
+            <span>Part V: Verification</span>
+          </div>
+          <ul class="nav-part__items">
+            <li class="nav-item"><a href="#abstract-interpretation" class="nav-item__link">15. Abstract
+                Interpretation</a></li>
+            <li class="nav-item"><a href="#model-checking" class="nav-item__link">16. Model Checking</a></li>
+            <li class="nav-item"><a href="#sat-smt" class="nav-item__link">16.5 SAT/SMT</a></li>
+          </ul>
+        </li>
+
+        <!-- Part VI -->
+        <li class="nav-part" data-part="part-6">
+          <div class="nav-part__header">
+            <svg class="nav-part__icon" viewBox="0 0 16 16">
+              <path d="M6 12l4-4-4-4" stroke="currentColor" stroke-width="2" fill="none" />
+            </svg>
+            <span>Part VI: Data Abstraction</span>
+          </div>
+          <ul class="nav-part__items">
+            <li class="nav-item"><a href="#adts" class="nav-item__link">17. ADTs</a></li>
+            <li class="nav-item"><a href="#relational-algebra" class="nav-item__link">18. Relational Algebra</a></li>
+          </ul>
+        </li>
+
+        <!-- Part VII -->
+        <li class="nav-part" data-part="part-7">
+          <div class="nav-part__header">
+            <svg class="nav-part__icon" viewBox="0 0 16 16">
+              <path d="M6 12l4-4-4-4" stroke="currentColor" stroke-width="2" fill="none" />
+            </svg>
+            <span>Part VII: Limits</span>
+          </div>
+          <ul class="nav-part__items">
+            <li class="nav-item"><a href="#fundamental-limits" class="nav-item__link">19. Fundamental Limits</a></li>
+          </ul>
+        </li>
+      </ul>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main">
+      <div class="main__content">
+        <!-- Hero Section -->
+        <section class="section hero animate-on-scroll" id="intro">
+          <h1>Software Abstraction Cheat Sheet</h1>
+          <p class="section__description">
+            How Formal Methods Compress Programs into Essential Structure
+          </p>
+          <blockquote>
+            Abstraction here means: <strong>forget</strong> some implementation detail (mutation, allocation,
+            scheduling, evaluation order, pointer layout…)
+            while <strong>preserving</strong> the structure you need to reason about a property (correctness, safety,
+            liveness, equivalence).
+          </blockquote>
+
+          <div class="info-box info-box--note">
+            <div class="info-box__icon">ℹ</div>
+            <div class="info-box__content">
+              Many examples are intentionally <strong>simplified</strong> to highlight the math. When a model is a toy
+              (e.g., email regex), it's labeled as such.
+            </div>
+          </div>
+        </section>
+
+        <hr>
+
+        <!-- PART I: FOUNDATIONAL MODELS -->
+        <div class="part-header animate-on-scroll">
+          <div class="part-header__number">Part I</div>
+          <h2 class="part-header__title">Foundational Models of Computation</h2>
+        </div>
+
+        <!-- Section 1: Lambda Calculus -->
+        <section class="section animate-on-scroll" id="lambda-calculus">
+          <div class="section__header">
+            <h2 class="section__title">
+              <span class="section__number">1</span>
+              Lambda Calculus
+            </h2>
+          </div>
+
+          <div class="concept-card concept-card--core">
+            <div class="concept-card__label">Core Idea</div>
+            <div class="concept-card__content">
+              Everything is a function. Data, control flow, recursion: all encoded as function application.
+            </div>
+          </div>
+
+          <div class="concept-card concept-card--notation">
+            <div class="concept-card__label">Notation</div>
+            <div class="concept-card__content">
+              <code>λx.body</code> defines function, <code>(f a)</code> applies function
+            </div>
+          </div>
+
+          <!-- Example 1: Factorial -->
+          <div class="comparison-card">
+            <div class="comparison-card__header">
+              <span class="comparison-card__example-num">Example 1</span>
+              <span class="comparison-card__title">Factorial</span>
+            </div>
+            <div class="comparison-card__content">
+              <div class="comparison-card__side">
+                <div class="comparison-card__side-header">
+                  <span class="comparison-card__side-icon comparison-card__side-icon--code">Py</span>
+                  <span class="comparison-card__side-label">Code (Python)</span>
+                </div>
+                <div class="code-block">
+                  <div class="code-block__header">
+                    <span class="code-block__language">python</span>
+                    <button class="code-block__copy">Copy</button>
+                  </div>
+                  <pre class="code-block__pre"><code class="language-python">def factorial(n):
+    result = 1
+    for i in range(1, n + 1):
+        result *= i
+    return result</code></pre>
+                </div>
+              </div>
+              <div class="comparison-card__side">
+                <div class="comparison-card__side-header">
+                  <span class="comparison-card__side-icon comparison-card__side-icon--abstraction">λ</span>
+                  <span class="comparison-card__side-label">Lambda Calculus</span>
+                </div>
+                <div class="code-block">
+                  <div class="code-block__header">
+                    <span class="code-block__language">lambda</span>
+                  </div>
+                  <pre class="code-block__pre"><code>fact = Y (λf. λn. if (iszero n) 1 (mult n (f (pred n))))
+
+where:
+  Y    = λf.(λx.f(x x))(λx.f(x x))  -- fixed-point combinator
+  mult = λm.λn.λf.m(n f)            -- Church numerals
+  pred = λn.λf.λx.n(λg.λh.h(g f))(λu.x)(λu.u)</code></pre>
+                </div>
+              </div>
+            </div>
+            <div class="comparison-card__footer">
+              <div class="comparison-card__compression">
+                <div class="comparison-card__compression-icon">⚡</div>
+                <div class="comparison-card__compression-text">
+                  <strong>Compression:</strong> Code: 5 lines, mutable state, loop construct, return. Lambda: 1
+                  expression. No mutation, no loops, no special constructs. Just functions.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Example 2: Boolean AND -->
+          <div class="comparison-card">
+            <div class="comparison-card__header">
+              <span class="comparison-card__example-num">Example 2</span>
+              <span class="comparison-card__title">Boolean Logic (AND)</span>
+            </div>
+            <div class="comparison-card__content">
+              <div class="comparison-card__side">
+                <div class="comparison-card__side-header">
+                  <span class="comparison-card__side-icon comparison-card__side-icon--code">Py</span>
+                  <span class="comparison-card__side-label">Code (Python)</span>
+                </div>
+                <div class="code-block">
+                  <pre class="code-block__pre"><code class="language-python">def and_gate(a, b):
+    if a == True:
+        if b == True:
+            return True
+        else:
+            return False
+    else:
+        return False</code></pre>
+                </div>
+              </div>
+              <div class="comparison-card__side">
+                <div class="comparison-card__side-header">
+                  <span class="comparison-card__side-icon comparison-card__side-icon--abstraction">λ</span>
+                  <span class="comparison-card__side-label">Lambda Calculus</span>
+                </div>
+                <div class="code-block">
+                  <pre class="code-block__pre"><code>TRUE  = λx.λy.x
+FALSE = λx.λy.y
+AND   = λp.λq.p q p</code></pre>
+                </div>
+              </div>
+            </div>
+            <div class="comparison-card__footer">
+              <div class="comparison-card__compression">
+                <div class="comparison-card__compression-icon">⚡</div>
+                <div class="comparison-card__compression-text">
+                  <strong>Compression:</strong> Code: 8 lines, conditionals, boolean type. Lambda: 3 definitions.
+                  Booleans ARE their own if-then-else behavior.
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <hr>
+
+        <!-- Section 2: Turing Machines -->
+        <section class="section animate-on-scroll" id="turing-machines">
+          <div class="section__header">
+            <h2 class="section__title">
+              <span class="section__number">2</span>
+              Turing Machines
+            </h2>
+          </div>
+
+          <div class="concept-card concept-card--core">
+            <div class="concept-card__label">Core Idea</div>
+            <div class="concept-card__content">
+              Computation as mechanical state transitions over tape symbols.
+            </div>
+          </div>
+
+          <div class="concept-card concept-card--notation">
+            <div class="concept-card__label">Notation</div>
+            <div class="concept-card__content">
+              <code>δ(state, symbol) → (new_state, write_symbol, direction)</code>
+            </div>
+          </div>
+
+          <!-- Example: Increment Binary -->
+          <div class="comparison-card">
+            <div class="comparison-card__header">
+              <span class="comparison-card__example-num">Example 1</span>
+              <span class="comparison-card__title">Increment Binary Number</span>
+            </div>
+            <div class="comparison-card__content">
+              <div class="comparison-card__side">
+                <div class="comparison-card__side-header">
+                  <span class="comparison-card__side-icon comparison-card__side-icon--code">Py</span>
+                  <span class="comparison-card__side-label">Code (Python)</span>
+                </div>
+                <div class="code-block">
+                  <pre class="code-block__pre"><code class="language-python">def increment_binary(bits):
+    carry = 1
+    result = []
+    for bit in reversed(bits):
+        if carry:
+            if bit == '0':
+                result.append('1')
+                carry = 0
+            else:
+                result.append('0')
+                carry = 1
+        else:
+            result.append(bit)
+    if carry:
+        result.append('1')
+    return ''.join(reversed(result))</code></pre>
+                </div>
+              </div>
+              <div class="comparison-card__side">
+                <div class="comparison-card__side-header">
+                  <span class="comparison-card__side-icon comparison-card__side-icon--abstraction">TM</span>
+                  <span class="comparison-card__side-label">Turing Machine</span>
+                </div>
+                <div class="code-block">
+                  <pre class="code-block__pre"><code>States: {qcarry, halt}
+Alphabet: {0, 1, □}
+
+Transitions (add 1 with carry):
+  δ(qcarry, 0) = (halt,   1, L)  -- flip 0→1, done
+  δ(qcarry, 1) = (qcarry, 0, L)  -- flip 1→0, carry
+  δ(qcarry, □) = (halt,   1, L)  -- overflow: new 1</code></pre>
+                </div>
+              </div>
+            </div>
+            <div class="comparison-card__footer">
+              <div class="comparison-card__compression">
+                <div class="comparison-card__compression-icon">⚡</div>
+                <div class="comparison-card__compression-text">
+                  <strong>Compression:</strong> Code: 15 lines, arrays, iteration, conditionals. TM: 3 transition rules.
+                  The entire algorithm is a small table.
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <hr>
+
+        <!-- Section 3: FSM -->
+        <section class="section animate-on-scroll" id="fsm">
+          <div class="section__header">
+            <h2 class="section__title">
+              <span class="section__number">3</span>
+              Finite State Machines / Automata
+            </h2>
+          </div>
+
+          <div class="concept-card concept-card--core">
+            <div class="concept-card__label">Core Idea</div>
+            <div class="concept-card__content">
+              Computation with finite memory. Captures "modes" and "transitions."
+            </div>
+          </div>
+
+          <div class="concept-card concept-card--notation">
+            <div class="concept-card__label">Notation</div>
+            <div class="concept-card__content">
+              <code>(States, Alphabet, δ, start, accept)</code>
+            </div>
+          </div>
+
+          <!-- Interactive FSM: Vending Machine -->
+          <div class="fsm-diagram" id="vending-fsm"
+            data-config='{"states":[{"id":"0","label":"0¢"},{"id":"25","label":"25¢"},{"id":"50","label":"50¢"},{"id":"75","label":"75¢"},{"id":"100","label":"100¢"}],"transitions":[{"from":"0","to":"25","label":"coin"},{"from":"25","to":"50","label":"coin"},{"from":"50","to":"75","label":"coin"},{"from":"75","to":"100","label":"coin"}],"initial":"0","accepting":["100"]}'>
+            <div class="fsm-diagram__header">
+              <span class="fsm-diagram__title">Vending Machine (click states to step)</span>
+              <div class="fsm-diagram__controls">
+                <button class="fsm-diagram__btn fsm-diagram__btn--step">Insert Coin</button>
+                <button class="fsm-diagram__btn fsm-diagram__btn--reset">Reset</button>
+              </div>
+            </div>
+            <div class="fsm-diagram__canvas"></div>
+          </div>
+
+          <div class="comparison-card__footer" style="margin-top: var(--space-md); border-radius: var(--radius-lg);">
+            <div class="comparison-card__compression">
+              <div class="comparison-card__compression-icon">⚡</div>
+              <div class="comparison-card__compression-text">
+                <strong>Compression:</strong> Code: Class, methods, mutable integer, conditionals. FSM: A diagram. You
+                SEE the entire behavior at once.
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <hr>
+
+        <!-- Section 3.5: Regex & CFG -->
+        <section class="section animate-on-scroll" id="regex-cfg">
+          <div class="section__header">
+            <h2 class="section__title">
+              <span class="section__number">3.5</span>
+              Regular Expressions & Context-Free Structure
+            </h2>
+          </div>
+
+          <div class="concept-card concept-card--core">
+            <div class="concept-card__label">Core Idea</div>
+            <div class="concept-card__content">
+              Regex/FA: finite "mode memory". CFG/PDA: finite control + unbounded stack (nesting).
+            </div>
+          </div>
+
+          <div class="concept-card concept-card--notation">
+            <div class="concept-card__label">Notation</div>
+            <div class="concept-card__content">
+              <code>Regex ⇄ NFA ⇄ DFA</code>, <code>CFG ⇄ PDA</code>
+            </div>
+          </div>
+
+          <div class="comparison-card">
+            <div class="comparison-card__header">
+              <span class="comparison-card__example-num">Example</span>
+              <span class="comparison-card__title">Balanced Parentheses</span>
+            </div>
+            <div class="comparison-card__content">
+              <div class="comparison-card__side">
+                <div class="comparison-card__side-header">
+                  <span class="comparison-card__side-icon comparison-card__side-icon--code">Py</span>
+                  <span class="comparison-card__side-label">Code (Python)</span>
+                </div>
+                <div class="code-block">
+                  <pre class="code-block__pre"><code class="language-python">def balanced(s):
+    count = 0
+    for c in s:
+        if c == '(': count += 1
+        elif c == ')': count -= 1
+        if count < 0: return False
+    return count == 0</code></pre>
+                </div>
+              </div>
+              <div class="comparison-card__side">
+                <div class="comparison-card__side-header">
+                  <span class="comparison-card__side-icon comparison-card__side-icon--abstraction">G</span>
+                  <span class="comparison-card__side-label">CFG / PDA</span>
+                </div>
+                <div class="code-block">
+                  <pre class="code-block__pre"><code>CFG:  S → SS | "(" S ")" | ε
+
+PDA:
+  read '(' → push
+  read ')' → pop (reject if empty)
+  accept if stack empty at end</code></pre>
+                </div>
+              </div>
+            </div>
+            <div class="comparison-card__footer">
+              <div class="comparison-card__compression">
+                <div class="comparison-card__compression-icon">⚡</div>
+                <div class="comparison-card__compression-text">
+                  <strong>Compression:</strong> CFG captures nesting structure directly. The grammar IS the language
+                  definition.
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <hr>
+
+        <!-- Section 4: Recursive Function Theory -->
+        <section class="section animate-on-scroll" id="primitive-recursion">
+          <div class="section__header">
+            <h2 class="section__title">
+              <span class="section__number">4</span>
+              Recursive Function Theory
+            </h2>
+          </div>
+
+          <div class="concept-card concept-card--core">
+            <div class="concept-card__label">Core Idea</div>
+            <div class="concept-card__content">
+              Build functions from zero, successor, projection, composition, and primitive recursion.
+            </div>
+          </div>
+
+          <div class="concept-card concept-card--notation">
+            <div class="concept-card__label">Notation</div>
+            <div class="concept-card__content">
+              <code>Z = 0</code>, <code>S(n) = n+1</code>, <code>h = Pr[f, g]</code>
+            </div>
+          </div>
+
+          <div class="comparison-card">
+            <div class="comparison-card__header">
+              <span class="comparison-card__example-num">Example</span>
+              <span class="comparison-card__title">Addition</span>
+            </div>
+            <div class="comparison-card__content">
+              <div class="comparison-card__side">
+                <div class="comparison-card__side-header">
+                  <span class="comparison-card__side-icon comparison-card__side-icon--code">Py</span>
+                  <span class="comparison-card__side-label">Code</span>
+                </div>
+                <div class="code-block">
+                  <pre class="code-block__pre"><code class="language-python">def add(m, n):
+    result = m
+    for _ in range(n):
+        result += 1
+    return result</code></pre>
+                </div>
+              </div>
+              <div class="comparison-card__side">
+                <div class="comparison-card__side-header">
+                  <span class="comparison-card__side-icon comparison-card__side-icon--abstraction">PR</span>
+                  <span class="comparison-card__side-label">Primitive Recursion</span>
+                </div>
+                <div class="code-block">
+                  <pre class="code-block__pre"><code>add(m, 0)    = m           -- base
+add(m, S(n)) = S(add(m, n)) -- step
+
+Formally: add = Pr[π₁, Cn[S, π₃]]</code></pre>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <hr>
+
+        <!-- PART II: SEMANTIC FRAMEWORKS -->
+        <div class="part-header animate-on-scroll">
+          <div class="part-header__number">Part II</div>
+          <h2 class="part-header__title">Semantic Frameworks</h2>
+        </div>
+
+        <!-- Section 5: Denotational Semantics -->
+        <section class="section animate-on-scroll" id="denotational">
+          <div class="section__header">
+            <h2 class="section__title">
+              <span class="section__number">5</span>
+              Denotational Semantics
+            </h2>
+          </div>
+
+          <div class="concept-card concept-card--core">
+            <div class="concept-card__label">Core Idea</div>
+            <div class="concept-card__content">
+              Programs denote mathematical objects (functions). Meaning is compositional.
+            </div>
+          </div>
+
+          <div class="concept-card concept-card--notation">
+            <div class="concept-card__label">Notation</div>
+            <div class="concept-card__content">
+              <code>⟦program⟧ : Environment → Value</code>
+            </div>
+          </div>
+
+          <div class="comparison-card">
+            <div class="comparison-card__header">
+              <span class="comparison-card__example-num">Example</span>
+              <span class="comparison-card__title">While Loop</span>
+            </div>
+            <div class="comparison-card__content">
+              <div class="comparison-card__side">
+                <div class="comparison-card__side-header">
+                  <span class="comparison-card__side-icon comparison-card__side-icon--code">Py</span>
+                  <span class="comparison-card__side-label">Code</span>
+                </div>
+                <div class="code-block">
+                  <pre class="code-block__pre"><code class="language-python">x = 5
+while x > 0:
+    x = x - 1
+# x is now 0</code></pre>
+                </div>
+              </div>
+              <div class="comparison-card__side">
+                <div class="comparison-card__side-header">
+                  <span class="comparison-card__side-icon comparison-card__side-icon--abstraction">⟦⟧</span>
+                  <span class="comparison-card__side-label">Denotational</span>
+                </div>
+                <div class="code-block">
+                  <pre class="code-block__pre"><code>⟦while b do c⟧ = fix(F)
+
+F = λφ.λσ. if ⟦b⟧σ = true 
+            then φ(⟦c⟧σ) 
+            else σ</code></pre>
+                </div>
+              </div>
+            </div>
+            <div class="comparison-card__footer">
+              <div class="comparison-card__compression">
+                <div class="comparison-card__compression-icon">⚡</div>
+                <div class="comparison-card__compression-text">
+                  <strong>Compression:</strong> Loop IS a fixed point. Captures that iteration = fixed point of state
+                  transformer.
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <hr>
+
+        <!-- Section 6: Operational Semantics -->
+        <section class="section animate-on-scroll" id="operational">
+          <div class="section__header">
+            <h2 class="section__title">
+              <span class="section__number">6</span>
+              Operational Semantics (Small-Step)
+            </h2>
+          </div>
+
+          <div class="concept-card concept-card--core">
+            <div class="concept-card__label">Core Idea</div>
+            <div class="concept-card__content">
+              Meaning defined by reduction rules. How does the program step?
+            </div>
+          </div>
+
+          <div class="concept-card concept-card--notation">
+            <div class="concept-card__label">Notation</div>
+            <div class="concept-card__content">
+              <code>⟨config⟩ → ⟨config'⟩</code>
+            </div>
+          </div>
+
+          <div class="comparison-card">
+            <div class="comparison-card__header">
+              <span class="comparison-card__example-num">Example</span>
+              <span class="comparison-card__title">Arithmetic Reduction</span>
+            </div>
+            <div class="comparison-card__content">
+              <div class="comparison-card__side">
+                <div class="comparison-card__side-header">
+                  <span class="comparison-card__side-icon comparison-card__side-icon--code">Py</span>
+                  <span class="comparison-card__side-label">Execution Trace</span>
+                </div>
+                <div class="code-block">
+                  <pre class="code-block__pre"><code>(2 + 3) * 4
+= 5 * 4      # addition first
+= 20         # then multiplication</code></pre>
+                </div>
+              </div>
+              <div class="comparison-card__side">
+                <div class="comparison-card__side-header">
+                  <span class="comparison-card__side-icon comparison-card__side-icon--abstraction">→</span>
+                  <span class="comparison-card__side-label">Small-Step SOS</span>
+                </div>
+                <div class="code-block">
+                  <pre class="code-block__pre"><code>⟨(2+3)*4, σ⟩ → ⟨5*4, σ⟩
+             → ⟨20, σ⟩
+
+Rule: ⟨n₁+n₂, σ⟩ → ⟨n, σ⟩</code></pre>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <hr>
+
+        <!-- Section 7: Hoare Logic -->
+        <section class="section animate-on-scroll" id="hoare-logic">
+          <div class="section__header">
+            <h2 class="section__title">
+              <span class="section__number">7</span>
+              Axiomatic Semantics (Hoare Logic)
+            </h2>
+          </div>
+
+          <div class="concept-card concept-card--core">
+            <div class="concept-card__label">Core Idea</div>
+            <div class="concept-card__content">
+              Meaning = what you can prove. Specify pre/post conditions.
+            </div>
+          </div>
+
+          <div class="concept-card concept-card--notation">
+            <div class="concept-card__label">Notation</div>
+            <div class="concept-card__content">
+              <code>{P} C {Q}</code> means "If P holds before C, then Q holds after"
+            </div>
+          </div>
+
+          <div class="comparison-card">
+            <div class="comparison-card__header">
+              <span class="comparison-card__example-num">Example</span>
+              <span class="comparison-card__title">Loop with Invariant</span>
+            </div>
+            <div class="comparison-card__content">
+              <div class="comparison-card__side">
+                <div class="comparison-card__side-header">
+                  <span class="comparison-card__side-icon comparison-card__side-icon--code">Py</span>
+                  <span class="comparison-card__side-label">Code</span>
+                </div>
+                <div class="code-block">
+                  <pre class="code-block__pre"><code class="language-python"># Sum 1 to n
+s = 0; i = 0
+while i < n:
+    i = i + 1
+    s = s + i
+# s = n(n+1)/2</code></pre>
+                </div>
+              </div>
+              <div class="comparison-card__side">
+                <div class="comparison-card__side-header">
+                  <span class="comparison-card__side-icon comparison-card__side-icon--abstraction">{}</span>
+                  <span class="comparison-card__side-label">Hoare Logic</span>
+                </div>
+                <div class="code-block">
+                  <pre class="code-block__pre"><code>{n ≥ 0}
+{INV: s = i(i+1)/2 ∧ i ≤ n}
+while i < n do body
+{s = n(n+1)/2}</code></pre>
+                </div>
+              </div>
+            </div>
+            <div class="comparison-card__footer">
+              <div class="comparison-card__compression">
+                <div class="comparison-card__compression-icon">⚡</div>
+                <div class="comparison-card__compression-text">
+                  <strong>Compression:</strong> Invariant captures the "why". Proof obligations verify correctness.
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <hr>
+
+        <!-- Section 8: Separation Logic -->
+        <section class="section animate-on-scroll" id="separation-logic">
+          <div class="section__header">
+            <h2 class="section__title">
+              <span class="section__number">8</span>
+              Separation Logic
+            </h2>
+          </div>
+
+          <div class="concept-card concept-card--core">
+            <div class="concept-card__label">Core Idea</div>
+            <div class="concept-card__content">
+              Extend Hoare logic for heap/pointers with "separating conjunction."
+            </div>
+          </div>
+
+          <div class="concept-card concept-card--notation">
+            <div class="concept-card__label">Notation</div>
+            <div class="concept-card__content">
+              <code>P * Q</code> means "P and Q hold on disjoint memory regions"
+            </div>
+          </div>
+
+          <div class="comparison-card">
+            <div class="comparison-card__header">
+              <span class="comparison-card__example-num">Example</span>
+              <span class="comparison-card__title">Linked List Node</span>
+            </div>
+            <div class="comparison-card__content">
+              <div class="comparison-card__side">
+                <div class="comparison-card__side-header">
+                  <span class="comparison-card__side-icon comparison-card__side-icon--code">C</span>
+                  <span class="comparison-card__side-label">Code (C)</span>
+                </div>
+                <div class="code-block">
+                  <pre class="code-block__pre"><code>Node* n = malloc(sizeof(Node));
+n->value = val;
+n->next = NULL;
+return n;</code></pre>
+                </div>
+              </div>
+              <div class="comparison-card__side">
+                <div class="comparison-card__side-header">
+                  <span class="comparison-card__side-icon comparison-card__side-icon--abstraction">*</span>
+                  <span class="comparison-card__side-label">Separation Logic</span>
+                </div>
+                <div class="code-block">
+                  <pre class="code-block__pre"><code>{emp}
+  n := alloc(2);
+{n ↦ _, _}
+  [n] := val; [n+1] := NULL;
+{n ↦ val, NULL}</code></pre>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <hr>
+
+        <!-- PART III: TYPE THEORY -->
+        <div class="part-header animate-on-scroll">
+          <div class="part-header__number">Part III</div>
+          <h2 class="part-header__title">Type Theory and Logic</h2>
+        </div>
+
+        <!-- Section 9: Type Systems -->
+        <section class="section animate-on-scroll" id="type-systems">
+          <div class="section__header">
+            <h2 class="section__title">
+              <span class="section__number">9</span>
+              Type Systems
+            </h2>
+          </div>
+
+          <div class="concept-card concept-card--core">
+            <div class="concept-card__label">Core Idea</div>
+            <div class="concept-card__content">
+              Classify expressions by "what kind of thing" they compute. Prevent errors statically.
+            </div>
+          </div>
+
+          <div class="concept-card concept-card--notation">
+            <div class="concept-card__label">Notation</div>
+            <div class="concept-card__content">
+              <code>Γ ⊢ e : τ</code> means "in context Γ, expression e has type τ"
+            </div>
+          </div>
+
+          <div class="comparison-card">
+            <div class="comparison-card__header">
+              <span class="comparison-card__example-num">Example</span>
+              <span class="comparison-card__title">Function Application</span>
+            </div>
+            <div class="comparison-card__content">
+              <div class="comparison-card__side">
+                <div class="comparison-card__side-header">
+                  <span class="comparison-card__side-icon comparison-card__side-icon--code">Py</span>
+                  <span class="comparison-card__side-label">Code</span>
+                </div>
+                <div class="code-block">
+                  <pre class="code-block__pre"><code class="language-python">def double(x: int) -> int:
+    return x * 2
+
+result = double(5)  # OK
+# double("hi")  # Type error!</code></pre>
+                </div>
+              </div>
+              <div class="comparison-card__side">
+                <div class="comparison-card__side-header">
+                  <span class="comparison-card__side-icon comparison-card__side-icon--abstraction">⊢</span>
+                  <span class="comparison-card__side-label">Type Judgment</span>
+                </div>
+                <div class="code-block">
+                  <pre class="code-block__pre"><code>Γ ⊢ double : Int → Int
+Γ ⊢ 5 : Int
+────────────────────────
+Γ ⊢ double(5) : Int</code></pre>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <hr>
+
+        <!-- Section 9.5: Refinement Types -->
+        <section class="section animate-on-scroll" id="refinement-types">
+          <div class="section__header">
+            <h2 class="section__title">
+              <span class="section__number">9.5</span>
+              Refinement Types & Dependent Types
+            </h2>
+          </div>
+
+          <div class="concept-card concept-card--core">
+            <div class="concept-card__label">Core Idea</div>
+            <div class="concept-card__content">
+              Types + predicates. Types can depend on values.
+            </div>
+          </div>
+
+          <div class="concept-card concept-card--notation">
+            <div class="concept-card__label">Notation</div>
+            <div class="concept-card__content">
+              <code>x : Int { x ≥ 0 }</code>, <code>Vec A n</code> (vector of n elements)
+            </div>
+          </div>
+        </section>
+
+        <hr>
+
+        <!-- Section 10: Curry-Howard -->
+        <section class="section animate-on-scroll" id="curry-howard">
+          <div class="section__header">
+            <h2 class="section__title">
+              <span class="section__number">10</span>
+              Curry-Howard Correspondence
+            </h2>
+          </div>
+
+          <div class="concept-card concept-card--core">
+            <div class="concept-card__label">Core Idea</div>
+            <div class="concept-card__content">
+              Types are propositions, programs are proofs. Logic and computation unified.
+            </div>
+          </div>
+
+          <div class="concept-card concept-card--notation">
+            <div class="concept-card__label">Notation</div>
+            <div class="concept-card__content">
+              <code>A → B</code> = function, <code>A × B</code> = pair, <code>A + B</code> = Either
+            </div>
+          </div>
+
+          <div class="comparison-card">
+            <div class="comparison-card__header">
+              <span class="comparison-card__example-num">Correspondence</span>
+              <span class="comparison-card__title">Programs = Proofs</span>
+            </div>
+            <div class="comparison-card__content">
+              <div class="comparison-card__side">
+                <div class="comparison-card__side-header">
+                  <span class="comparison-card__side-icon comparison-card__side-icon--code">λ</span>
+                  <span class="comparison-card__side-label">Types (Programs)</span>
+                </div>
+                <div class="code-block">
+                  <pre class="code-block__pre"><code>A → B     (function)
+A × B     (pair/tuple)
+A + B     (Either/union)
+⊥         (Void/Never)</code></pre>
+                </div>
+              </div>
+              <div class="comparison-card__side">
+                <div class="comparison-card__side-header">
+                  <span class="comparison-card__side-icon comparison-card__side-icon--abstraction">∀</span>
+                  <span class="comparison-card__side-label">Logic (Proofs)</span>
+                </div>
+                <div class="code-block">
+                  <pre class="code-block__pre"><code>A ⟹ B    (implication)
+A ∧ B     (conjunction)
+A ∨ B     (disjunction)
+⊥         (false)</code></pre>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <hr>
+
+        <!-- Section 11: Category Theory -->
+        <section class="section animate-on-scroll" id="category-theory">
+          <div class="section__header">
+            <h2 class="section__title">
+              <span class="section__number">11</span>
+              Category Theory for Programming
+            </h2>
+          </div>
+
+          <div class="concept-card concept-card--core">
+            <div class="concept-card__label">Core Idea</div>
+            <div class="concept-card__content">
+              Abstract over structure-preserving transformations. Functors, natural transformations, monads.
+            </div>
+          </div>
+
+          <div class="concept-card concept-card--notation">
+            <div class="concept-card__label">Notation</div>
+            <div class="concept-card__content">
+              <code>Functor F : C → D</code>, <code>Monad M</code> with <code>return</code> and <code>bind</code>
+            </div>
+          </div>
+        </section>
+
+        <hr>
+
+        <!-- PART IV: CONCURRENCY -->
+        <div class="part-header animate-on-scroll">
+          <div class="part-header__number">Part IV</div>
+          <h2 class="part-header__title">Concurrency and Process Algebras</h2>
+        </div>
+
+        <!-- Section 12: Process Algebra -->
+        <section class="section animate-on-scroll" id="process-algebra">
+          <div class="section__header">
+            <h2 class="section__title">
+              <span class="section__number">12</span>
+              Process Algebra (CSP / CCS / π-calculus)
+            </h2>
+          </div>
+
+          <div class="concept-card concept-card--core">
+            <div class="concept-card__label">Core Idea</div>
+            <div class="concept-card__content">
+              Concurrent processes as algebraic terms. Composition, synchronization as operators.
+            </div>
+          </div>
+
+          <div class="concept-card concept-card--notation">
+            <div class="concept-card__label">Notation</div>
+            <div class="concept-card__content">
+              <code>P = a → Q</code>, <code>P □ Q</code> (choice), <code>P ∥ Q</code> (parallel)
+            </div>
+          </div>
+        </section>
+
+        <hr>
+
+        <!-- Section 12.5: Behavioral Equivalence -->
+        <section class="section animate-on-scroll" id="behavioral-equiv">
+          <div class="section__header">
+            <h2 class="section__title">
+              <span class="section__number">12.5</span>
+              Behavioral Equivalence
+            </h2>
+          </div>
+
+          <div class="concept-card concept-card--core">
+            <div class="concept-card__label">Core Idea</div>
+            <div class="concept-card__content">
+              Compare systems by observable behavior: trace equivalence, bisimulation.
+            </div>
+          </div>
+        </section>
+
+        <hr>
+
+        <!-- Section 13: Petri Nets -->
+        <section class="section animate-on-scroll" id="petri-nets">
+          <div class="section__header">
+            <h2 class="section__title">
+              <span class="section__number">13</span>
+              Petri Nets
+            </h2>
+          </div>
+
+          <div class="concept-card concept-card--core">
+            <div class="concept-card__label">Core Idea</div>
+            <div class="concept-card__content">
+              Concurrent systems as bipartite graphs. Places hold tokens, transitions fire.
+            </div>
+          </div>
+
+          <div class="concept-card concept-card--notation">
+            <div class="concept-card__label">Notation</div>
+            <div class="concept-card__content">
+              <code>(P, T, F, M₀)</code> where P=places, T=transitions, F=flow, M₀=initial marking
+            </div>
+          </div>
+        </section>
+
+        <hr>
+
+        <!-- Section 14: Temporal Logic -->
+        <section class="section animate-on-scroll" id="temporal-logic">
+          <div class="section__header">
+            <h2 class="section__title">
+              <span class="section__number">14</span>
+              Temporal Logic (LTL / CTL)
+            </h2>
+          </div>
+
+          <div class="concept-card concept-card--core">
+            <div class="concept-card__label">Core Idea</div>
+            <div class="concept-card__content">
+              Specify properties about time: what must/may eventually/always happen.
+            </div>
+          </div>
+
+          <div class="concept-card concept-card--notation">
+            <div class="concept-card__label">Notation</div>
+            <div class="concept-card__content">
+              <code>□</code> (always), <code>◇</code> (eventually), <code>○</code> (next), <code>U</code> (until)
+            </div>
+          </div>
+
+          <div class="comparison-card">
+            <div class="comparison-card__header">
+              <span class="comparison-card__example-num">Example</span>
+              <span class="comparison-card__title">Safety & Liveness</span>
+            </div>
+            <div class="comparison-card__content">
+              <div class="comparison-card__side">
+                <div class="comparison-card__side-header">
+                  <span class="comparison-card__side-icon comparison-card__side-icon--code">En</span>
+                  <span class="comparison-card__side-label">Natural Language</span>
+                </div>
+                <div class="code-block">
+                  <pre class="code-block__pre"><code>"The mutex is never held
+by two processes at once"
+
+"Every request eventually
+gets a response"</code></pre>
+                </div>
+              </div>
+              <div class="comparison-card__side">
+                <div class="comparison-card__side-header">
+                  <span class="comparison-card__side-icon comparison-card__side-icon--abstraction">□</span>
+                  <span class="comparison-card__side-label">Temporal Logic</span>
+                </div>
+                <div class="code-block">
+                  <pre class="code-block__pre"><code>□(¬(holds₁ ∧ holds₂))
+  [SAFETY]
+
+□(request → ◇response)
+  [LIVENESS]</code></pre>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <hr>
+
+        <!-- PART V: VERIFICATION -->
+        <div class="part-header animate-on-scroll">
+          <div class="part-header__number">Part V</div>
+          <h2 class="part-header__title">Abstract Interpretation & Verification</h2>
+        </div>
+
+        <!-- Section 15: Abstract Interpretation -->
+        <section class="section animate-on-scroll" id="abstract-interpretation">
+          <div class="section__header">
+            <h2 class="section__title">
+              <span class="section__number">15</span>
+              Abstract Interpretation
+            </h2>
+          </div>
+
+          <div class="concept-card concept-card--core">
+            <div class="concept-card__label">Core Idea</div>
+            <div class="concept-card__content">
+              Sound approximation via Galois connections. Trade precision for decidability.
+            </div>
+          </div>
+
+          <div class="concept-card concept-card--notation">
+            <div class="concept-card__label">Notation</div>
+            <div class="concept-card__content">
+              <code>(C, α, γ, A)</code> where α abstracts, γ concretizes
+            </div>
+          </div>
+
+          <div class="comparison-card">
+            <div class="comparison-card__header">
+              <span class="comparison-card__example-num">Example</span>
+              <span class="comparison-card__title">Sign Analysis</span>
+            </div>
+            <div class="comparison-card__content">
+              <div class="comparison-card__side">
+                <div class="comparison-card__side-header">
+                  <span class="comparison-card__side-icon comparison-card__side-icon--code">Py</span>
+                  <span class="comparison-card__side-label">Concrete</span>
+                </div>
+                <div class="code-block">
+                  <pre class="code-block__pre"><code class="language-python">x = 5      # x ∈ {5}
+y = -3     # y ∈ {-3}
+z = x * y  # z ∈ {-15}</code></pre>
+                </div>
+              </div>
+              <div class="comparison-card__side">
+                <div class="comparison-card__side-header">
+                  <span class="comparison-card__side-icon comparison-card__side-icon--abstraction">α</span>
+                  <span class="comparison-card__side-label">Abstract (Signs)</span>
+                </div>
+                <div class="code-block">
+                  <pre class="code-block__pre"><code>x = +   # positive
+y = -   # negative
+z = + × - = -  # negative</code></pre>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <hr>
+
+        <!-- Section 16: Model Checking -->
+        <section class="section animate-on-scroll" id="model-checking">
+          <div class="section__header">
+            <h2 class="section__title">
+              <span class="section__number">16</span>
+              Model Checking
+            </h2>
+          </div>
+
+          <div class="concept-card concept-card--core">
+            <div class="concept-card__label">Core Idea</div>
+            <div class="concept-card__content">
+              Exhaustively verify temporal properties on finite-state models.
+            </div>
+          </div>
+
+          <div class="concept-card concept-card--notation">
+            <div class="concept-card__label">Notation</div>
+            <div class="concept-card__content">
+              <code>M ⊨ φ</code> means "model M satisfies formula φ"
+            </div>
+          </div>
+        </section>
+
+        <hr>
+
+        <!-- Section 16.5: SAT/SMT -->
+        <section class="section animate-on-scroll" id="sat-smt">
+          <div class="section__header">
+            <h2 class="section__title">
+              <span class="section__number">16.5</span>
+              SAT/SMT Solving
+            </h2>
+          </div>
+
+          <div class="concept-card concept-card--core">
+            <div class="concept-card__label">Core Idea</div>
+            <div class="concept-card__content">
+              Reduce program questions to constraint solving.
+            </div>
+          </div>
+
+          <div class="concept-card concept-card--notation">
+            <div class="concept-card__label">Notation</div>
+            <div class="concept-card__content">
+              <code>sat(φ)</code>, <code>SMT</code>, path constraints
+            </div>
+          </div>
+        </section>
+
+        <hr>
+
+        <!-- PART VI: DATA ABSTRACTION -->
+        <div class="part-header animate-on-scroll">
+          <div class="part-header__number">Part VI</div>
+          <h2 class="part-header__title">Data Abstraction</h2>
+        </div>
+
+        <!-- Section 17: ADTs -->
+        <section class="section animate-on-scroll" id="adts">
+          <div class="section__header">
+            <h2 class="section__title">
+              <span class="section__number">17</span>
+              Abstract Data Types (ADTs)
+            </h2>
+          </div>
+
+          <div class="concept-card concept-card--core">
+            <div class="concept-card__label">Core Idea</div>
+            <div class="concept-card__content">
+              Data = signature + axioms. Hide representation.
+            </div>
+          </div>
+
+          <div class="concept-card concept-card--notation">
+            <div class="concept-card__label">Notation</div>
+            <div class="concept-card__content">
+              Operations + Laws (e.g., <code>pop(push(s, x)) = s</code>)
+            </div>
+          </div>
+
+          <div class="comparison-card">
+            <div class="comparison-card__header">
+              <span class="comparison-card__example-num">Example</span>
+              <span class="comparison-card__title">Stack ADT</span>
+            </div>
+            <div class="comparison-card__content">
+              <div class="comparison-card__side">
+                <div class="comparison-card__side-header">
+                  <span class="comparison-card__side-icon comparison-card__side-icon--code">Py</span>
+                  <span class="comparison-card__side-label">Implementation</span>
+                </div>
+                <div class="code-block">
+                  <pre class="code-block__pre"><code class="language-python">class Stack:
+    def __init__(self):
+        self._data = []
+    def push(self, x):
+        self._data.append(x)
+    def pop(self):
+        return self._data.pop()</code></pre>
+                </div>
+              </div>
+              <div class="comparison-card__side">
+                <div class="comparison-card__side-header">
+                  <span class="comparison-card__side-icon comparison-card__side-icon--abstraction">Σ</span>
+                  <span class="comparison-card__side-label">ADT Specification</span>
+                </div>
+                <div class="code-block">
+                  <pre class="code-block__pre"><code>Stack[T]
+  empty : Stack[T]
+  push  : Stack[T] × T → Stack[T]
+  pop   : Stack[T] → Stack[T] × T
+
+pop(push(s, x)) = (s, x)</code></pre>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <hr>
+
+        <!-- Section 18: Relational Algebra -->
+        <section class="section animate-on-scroll" id="relational-algebra">
+          <div class="section__header">
+            <h2 class="section__title">
+              <span class="section__number">18</span>
+              Relational Algebra
+            </h2>
+          </div>
+
+          <div class="concept-card concept-card--core">
+            <div class="concept-card__label">Core Idea</div>
+            <div class="concept-card__content">
+              Data as mathematical relations. Query = algebraic expression.
+            </div>
+          </div>
+
+          <div class="concept-card concept-card--notation">
+            <div class="concept-card__label">Notation</div>
+            <div class="concept-card__content">
+              <code>σ</code> (select), <code>π</code> (project), <code>⋈</code> (join), <code>∪</code> (union)
+            </div>
+          </div>
+
+          <div class="comparison-card">
+            <div class="comparison-card__header">
+              <span class="comparison-card__example-num">Example</span>
+              <span class="comparison-card__title">Database Query</span>
+            </div>
+            <div class="comparison-card__content">
+              <div class="comparison-card__side">
+                <div class="comparison-card__side-header">
+                  <span class="comparison-card__side-icon comparison-card__side-icon--code">SQL</span>
+                  <span class="comparison-card__side-label">SQL</span>
+                </div>
+                <div class="code-block">
+                  <pre class="code-block__pre"><code>SELECT name, dept
+FROM employees
+WHERE salary > 50000</code></pre>
+                </div>
+              </div>
+              <div class="comparison-card__side">
+                <div class="comparison-card__side-header">
+                  <span class="comparison-card__side-icon comparison-card__side-icon--abstraction">π</span>
+                  <span class="comparison-card__side-label">Relational Algebra</span>
+                </div>
+                <div class="code-block">
+                  <pre class="code-block__pre"><code>π_{name,dept}(
+  σ_{salary>50000}(employees)
+)</code></pre>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <hr>
+
+        <!-- PART VII: LIMITS -->
+        <div class="part-header animate-on-scroll">
+          <div class="part-header__number">Part VII</div>
+          <h2 class="part-header__title">The Limits of Abstraction</h2>
+        </div>
+
+        <!-- Section 19: Fundamental Limits -->
+        <section class="section animate-on-scroll" id="fundamental-limits">
+          <div class="section__header">
+            <h2 class="section__title">
+              <span class="section__number">19</span>
+              Fundamental Limits
+            </h2>
+          </div>
+
+          <div class="concept-card concept-card--core">
+            <div class="concept-card__label">Core Idea</div>
+            <div class="concept-card__content">
+              Rice's Theorem, Gödel's Incompleteness, and the Abstraction-Precision tradeoff.
+            </div>
+          </div>
+
+          <div class="info-box info-box--warning">
+            <div class="info-box__icon">⚠</div>
+            <div class="info-box__content">
+              <strong>Rice's Theorem:</strong> ANY non-trivial semantic property of programs is undecidable.
+              "Does this program halt?", "Is this program equivalent to that?" - all undecidable.
+            </div>
+          </div>
+
+          <div class="info-box info-box--note">
+            <div class="info-box__icon">∞</div>
+            <div class="info-box__content">
+              <strong>Implication:</strong> Perfect analysis is impossible. All useful abstractions approximate.
+              This is why we need abstract interpretation, model checking, and other sound-but-incomplete methods.
+            </div>
+          </div>
+        </section>
+
+        <hr>
+
+        <!-- Quick Reference Appendix -->
+        <section class="section animate-on-scroll" id="quick-reference">
+          <div class="section__header">
+            <h2 class="section__title">Quick Reference Card</h2>
+          </div>
+
+          <div class="quick-ref__content"
+            style="background: var(--bg-secondary); border-radius: var(--radius-lg); padding: var(--space-lg); border: 1px solid var(--border-default);">
+            <table class="quick-ref__table">
+              <thead>
+                <tr>
+                  <th>Abstraction</th>
+                  <th>Key Insight</th>
+                  <th>Notation</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Lambda Calculus</td>
+                  <td>Everything is a function</td>
+                  <td><code>λx.e, (f x)</code></td>
+                </tr>
+                <tr>
+                  <td>Turing Machine</td>
+                  <td>Mechanical state changes</td>
+                  <td><code>δ(q,a)=(q′,b,D)</code></td>
+                </tr>
+                <tr>
+                  <td>FSM</td>
+                  <td>Modes + transitions</td>
+                  <td><code>(Q, Σ, δ, q₀, F)</code></td>
+                </tr>
+                <tr>
+                  <td>Denotational</td>
+                  <td>Programs = math objects</td>
+                  <td><code>⟦P⟧ρ</code></td>
+                </tr>
+                <tr>
+                  <td>Operational</td>
+                  <td>Step-by-step reduction</td>
+                  <td><code>⟨e,σ⟩ → ⟨e′,σ′⟩</code></td>
+                </tr>
+                <tr>
+                  <td>Hoare Logic</td>
+                  <td>Pre/post contracts</td>
+                  <td><code>{P} C {Q}</code></td>
+                </tr>
+                <tr>
+                  <td>Separation Logic</td>
+                  <td>Disjoint heap regions</td>
+                  <td><code>P * Q</code></td>
+                </tr>
+                <tr>
+                  <td>Type Systems</td>
+                  <td>Classify by kind</td>
+                  <td><code>Γ ⊢ e : τ</code></td>
+                </tr>
+                <tr>
+                  <td>Curry-Howard</td>
+                  <td>Proofs = programs</td>
+                  <td><code>Types = propositions</code></td>
+                </tr>
+                <tr>
+                  <td>Category Theory</td>
+                  <td>Structure preservation</td>
+                  <td><code>Functor, Monad</code></td>
+                </tr>
+                <tr>
+                  <td>Process Algebra</td>
+                  <td>Concurrent composition</td>
+                  <td><code>P ∥ Q, P □ Q</code></td>
+                </tr>
+                <tr>
+                  <td>Petri Nets</td>
+                  <td>Token flow</td>
+                  <td><code>Places, transitions</code></td>
+                </tr>
+                <tr>
+                  <td>Temporal Logic</td>
+                  <td>Properties over time</td>
+                  <td><code>□, ◇, U, AG, EF</code></td>
+                </tr>
+                <tr>
+                  <td>Abstract Interp.</td>
+                  <td>Sound approximation</td>
+                  <td><code>(C, α, γ, A)</code></td>
+                </tr>
+                <tr>
+                  <td>Model Checking</td>
+                  <td>Exhaustive verification</td>
+                  <td><code>M ⊨ φ</code></td>
+                </tr>
+                <tr>
+                  <td>ADT</td>
+                  <td>Signature + axioms</td>
+                  <td><code>ops + laws</code></td>
+                </tr>
+                <tr>
+                  <td>Relational Algebra</td>
+                  <td>Data as relations</td>
+                  <td><code>σ, π, ⋈, ∪</code></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <hr>
+
+        <!-- Footer Quote -->
+        <footer class="section" style="text-align: center; padding: var(--space-3xl) 0;">
+          <blockquote style="font-size: var(--text-lg); max-width: 700px; margin: 0 auto;">
+            "The purpose of abstraction is not to be vague, but to create a new semantic level in which one can be
+            absolutely precise."
+            <cite style="display: block; margin-top: var(--space-md); color: var(--accent-blue);">Edsger W.
+              Dijkstra</cite>
+          </blockquote>
+        </footer>
+      </div>
+    </main>
+
+    <!-- Quick Reference FAB -->
+    <div class="quick-ref">
+      <button class="quick-ref__toggle" aria-label="Quick Reference" aria-expanded="false">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+          <line x1="3" y1="9" x2="21" y2="9"></line>
+          <line x1="9" y1="21" x2="9" y2="9"></line>
+        </svg>
+      </button>
+      <div class="quick-ref__panel">
+        <div class="quick-ref__header">Quick Reference</div>
+        <div class="quick-ref__content">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>
+  <script src="js/theme.js"></script>
+  <script src="js/navigation.js"></script>
+  <script src="js/diagrams.js"></script>
+  <script src="js/app.js"></script>
+</body>
+
+</html>
